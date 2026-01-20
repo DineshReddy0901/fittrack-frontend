@@ -30,39 +30,39 @@ function Signup() {
     }
   };
 
-  return (
-    <div>
-      <h2>Signup</h2>
+return (
+  <div className="auth-container">
+    <h2>Signup</h2>
 
-      <input
-        placeholder="Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
+    <input
+      type="text"
+      placeholder="Name"
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+    />
 
-      <input
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
+    <input
+      type="email"
+      placeholder="Email"
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
+    />
 
-      <input
-        placeholder="Password"
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
+    <input
+      type="password"
+      placeholder="Password"
+      value={password}
+      onChange={(e) => setPassword(e.target.value)}
+    />
 
-      <button onClick={handleSignup}>Signup</button>
+    <button onClick={handleSignup}>Signup</button>
 
-      <p>{message}</p>
-
-      {/* NEW */}
-      <p>
-        Already have an account? <Link to="/login">Login</Link>
-      </p>
-    </div>
-  );
+    <p>
+      Already have an account? <Link to="/login">Login</Link>
+    </p>
+  </div>
+);
+   
 }
 
 export default Signup;

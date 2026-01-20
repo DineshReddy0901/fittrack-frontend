@@ -24,26 +24,35 @@
 
 // export default Login;
 import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import { loginUser } from "../services/app";
+import "../App.css";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
+  const navigate = useNavigate(); 
+
   const handleLogin = async (e) => {
     e.preventDefault();
+
     try {
       const res = await loginUser({ email, password });
+
       setMessage(res.data.message);
       console.log(res.data);
+
+      
+      navigate("/dashboard");
     } catch (err) {
       setMessage(err.response?.data?.detail || "Login failed");
     }
   };
 
   return (
-    <div>
+    <div className="auth-container">
       <h2>Login</h2>
 
       <form onSubmit={handleLogin}>
@@ -52,21 +61,25 @@ function Login() {
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          required
         />
-        <br />
 
         <input
           type="password"
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          required
         />
-        <br />
 
         <button type="submit">Login</button>
       </form>
 
-      <p>{message}</p>
+      {message && <p>{message}</p>}
+
+      <p>
+        Don’t have an account? <Link to="/signup">Signup</Link>
+      </p>
     </div>
   );
 }
