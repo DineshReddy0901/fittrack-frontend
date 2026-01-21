@@ -10,11 +10,7 @@ function Dashboard() {
   return (
     <div>
       {/* Header */}
-      <div className="header">
-        <h2>FitTrack</h2>
-        <button onClick={handleLogout}>Logout</button>
-      </div>
-
+     
       {/* Dashboard Body */}
       <div className="dashboard">
         <h3>Welcome back 👋</h3>

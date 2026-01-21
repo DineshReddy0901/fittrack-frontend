@@ -53,21 +53,30 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/login";
 import Signup from "./pages/signuppage";
 import Dashboard from "./pages/dashboard";
+import Workouts from "./pages/workouts";
+import Profile from "./pages/profile";
+import Layout from "./components/layout";
 
 
 function App() {
   return (
     <BrowserRouter>
-    
       <Routes>
+        {/* Public routes */}
         <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/dashboard" element={<Dashboard />} />
 
+        {/* Layout (protected area UI) */}
+        <Route element={<Layout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/workouts" element={<Workouts />} />
+          <Route path="/profile" element={<Profile />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
 }
 
 export default App;
+
