@@ -56,6 +56,8 @@ import Dashboard from "./pages/dashboard";
 import Workouts from "./pages/workouts";
 import Profile from "./pages/profile";
 import Layout from "./components/layout";
+import Schedule from "./pages/schedule";
+
 
 
 function App() {
@@ -72,6 +74,10 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/workouts" element={<Workouts />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/schedule" element={<Schedule />} />
+          <Route path="/history" element={<History />} />
+
+
         </Route>
       </Routes>
     </BrowserRouter>

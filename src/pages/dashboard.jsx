@@ -1,41 +1,103 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+function getWeekKey() {
+  const now = new Date();
+  const firstDay = new Date(now.setDate(now.getDate() - now.getDay()));
+  return firstDay.toISOString().slice(0, 10);
+}
+
+function getTodayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+function getYesterdayKey() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
 
 function Dashboard() {
-  const navigate = useNavigate();
+  const [todayWorkout, setTodayWorkout] = useState("");
+  const [completed, setCompleted] = useState(false);
+  const [streak, setStreak] = useState(0);
+  const [weekProgress, setWeekProgress] = useState({ total: 0, done: 0 });
 
-  const handleLogout = () => {
-    navigate("/login");
+  useEffect(() => {
+    const weekKey = getWeekKey();
+    const todayKey = getTodayKey();
+    const yesterdayKey = getYesterdayKey();
+    const doneYesterday = localStorage.getItem(`done-${yesterdayKey}`);
+    
+
+if (!doneYesterday && todayWorkout !== "Rest Day") {
+  localStorage.setItem("streak", 0);
+  setStreak(0);
+}
+
+
+    // Load weekly plan
+    const savedPlan = localStorage.getItem(`plan-${weekKey}`);
+    if (savedPlan) {
+      const plan = JSON.parse(savedPlan);
+
+      const dayName = new Date().toLocaleDateString("en-US", {
+        weekday: "long",
+      }).toLowerCase();
+
+      setTodayWorkout(plan[dayName] || "Rest Day");
+    }
+
+    // Load completion status
+    const doneToday = localStorage.getItem(`done-${todayKey}`);
+    if (doneToday) setCompleted(true);
+
+    // Load streak
+    const savedStreak = localStorage.getItem("streak");
+    if (savedStreak) setStreak(Number(savedStreak));
+  }, []);
+
+  const markDone = () => {
+    const todayKey = getTodayKey();
+
+    if (completed) return;
+
+    localStorage.setItem(`done-${todayKey}`, "true");
+
+    const newStreak = streak + 1;
+    localStorage.setItem("streak", newStreak);
+
+    setCompleted(true);
+    setStreak(newStreak);
   };
 
   return (
-    <div>
-      {/* Header */}
-     
-      {/* Dashboard Body */}
-      <div className="dashboard">
-        <h3>Welcome back 👋</h3>
+    <div className="dashboard">
+      <h3>Today’s Workout</h3>
 
-        <div className="cards">
-          <div className="card">
-            <h4>Workouts</h4>
-            <p>12</p>
-          </div>
+      <div className="card">
+        <h4>{todayWorkout || "No plan for today"}</h4>
 
-          <div className="card">
-            <h4>Calories</h4>
-            <p>2200</p>
-          </div>
+        {todayWorkout !== "Rest Day" && (
+          <button onClick={markDone} disabled={completed}>
+            {completed ? "Completed ✅" : "Mark as Done"}
+          </button>
+        )}
+      </div>
+      <div className="card">
+  <h4>Weekly Progress</h4>
+  <p>
+    {weekProgress.done} / {weekProgress.total} days
+  </p>
+  <progress
+    value={weekProgress.done}
+    max={weekProgress.total}
+    style={{ width: "100%" }}
+  />
+</div>
 
-          <div className="card">
-            <h4>Weight</h4>
-            <p>70 kg</p>
-          </div>
 
-          <div className="card">
-            <h4>Steps</h4>
-            <p>8000</p>
-          </div>
-        </div>
+      <div className="card" style={{ marginTop: "20px" }}>
+        <h4>🔥 Current Streak</h4>
+        <p>{streak} days</p>
       </div>
     </div>
   );

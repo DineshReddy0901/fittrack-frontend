@@ -23,6 +23,10 @@ function Layout() {
           <button onClick={() => navigate("/dashboard")}>Dashboard</button>
           <button onClick={() => navigate("/workouts")}>Workouts</button>
           <button onClick={() => navigate("/profile")}>Profile</button>
+          <button onClick={() => navigate("/schedule")}>Schedule</button>
+          <button onClick={() => navigate("/history")}>History</button>
+
+
         </aside>
 
         {/* Page Content */}

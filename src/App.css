@@ -174,3 +174,25 @@ body {
   padding: 30px;
   background: #f8fafc;
 }
+
+.card input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.card button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
