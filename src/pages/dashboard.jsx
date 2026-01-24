@@ -35,16 +35,38 @@ if (!doneYesterday && todayWorkout !== "Rest Day") {
 
 
     // Load weekly plan
-    const savedPlan = localStorage.getItem(`plan-${weekKey}`);
-    if (savedPlan) {
-      const plan = JSON.parse(savedPlan);
+   // Load weekly plan
+const savedPlan = localStorage.getItem(`plan-${weekKey}`);
+if (savedPlan) {
+  const plan = JSON.parse(savedPlan);
 
-      const dayName = new Date().toLocaleDateString("en-US", {
-        weekday: "long",
-      }).toLowerCase();
+  // Today workout
+  const dayName = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+  }).toLowerCase();
 
-      setTodayWorkout(plan[dayName] || "Rest Day");
-    }
+  setTodayWorkout(plan[dayName] || "Rest Day");
+
+  // ✅ WEEKLY PROGRESS CALCULATION (ADD THIS PART)
+  const workoutDays = Object.values(plan).filter(
+    (w) => w && w.toLowerCase() !== "rest"
+  );
+
+  let completed = 0;
+  workoutDays.forEach((_, i) => {
+    const day = new Date();
+    day.setDate(day.getDate() - day.getDay() + i);
+    const key = day.toISOString().slice(0, 10);
+    if (localStorage.getItem(`done-${key}`)) completed++;
+  });
+
+  setWeekProgress({
+    total: workoutDays.length,
+    done: completed,
+  });
+}
+
+    
 
     // Load completion status
     const doneToday = localStorage.getItem(`done-${todayKey}`);
