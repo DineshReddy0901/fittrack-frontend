@@ -50,8 +50,20 @@ function History() {
           <div key={i} className="card">
             <h4>Week: {w.weekKey}</h4>
             <p>
-              {w.done} / {w.total} workouts completed
-            </p>
+  {w.done} / {w.total} workouts completed
+</p>
+
+<div className="progress-bar">
+  <div
+    className="progress-fill"
+    style={{ width: `${(w.done / w.total) * 100 || 0}%` }}
+  />
+</div>
+
+<p className="progress-text">
+  {Math.round((w.done / w.total) * 100 || 0)}%
+</p>
+
           </div>
         ))
       )}

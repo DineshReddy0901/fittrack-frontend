@@ -53,12 +53,29 @@ if (savedPlan) {
   );
 
   let completed = 0;
-  workoutDays.forEach((_, i) => {
-    const day = new Date();
-    day.setDate(day.getDate() - day.getDay() + i);
-    const key = day.toISOString().slice(0, 10);
-    if (localStorage.getItem(`done-${key}`)) completed++;
-  });
+  <div className="card">
+  <h4>Weekly Progress</h4>
+
+  {weekProgress.total === 0 ? (
+    <p className="muted">Create a weekly plan to track progress</p>
+  ) : (
+    <>
+      <p>
+        {weekProgress.done} / {weekProgress.total} days
+      </p>
+
+      <div className="progress-bar">
+        <div
+          className="progress-fill"
+          style={{
+            width: `${(weekProgress.done / weekProgress.total) * 100}%`
+          }}
+        />
+      </div>
+    </>
+  )}
+</div>
+
 
   setWeekProgress({
     total: workoutDays.length,
@@ -104,18 +121,26 @@ if (savedPlan) {
           </button>
         )}
       </div>
-      <div className="card">
-  <h4>Weekly Progress</h4>
-  <p>
-    {weekProgress.done} / {weekProgress.total} days
-  </p>
-  <progress
-    value={weekProgress.done}
-    max={weekProgress.total}
-    style={{ width: "100%" }}
-  />
-</div>
+     <h3>Weekly Progress</h3>
 
+{weekProgress.total === 0 ? (
+  <p className="muted">Create a weekly plan to track progress</p>
+) : (
+  <>
+    <p>
+      {weekProgress.done} / {weekProgress.total} days
+    </p>
+
+    <div className="progress-bar">
+      <div
+        className="progress-fill"
+        style={{
+          width: `${(weekProgress.done / weekProgress.total) * 100}%`
+        }}
+      />
+    </div>
+  </>
+)}
 
       <div className="card" style={{ marginTop: "20px" }}>
         <h4>🔥 Current Streak</h4>
